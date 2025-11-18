@@ -145,8 +145,9 @@ const (
 
 // MessagePartCommon represents the common abstract components for input and output of multi-modal types.
 type MessagePartCommon struct {
-	// URL can either be a traditional URL or a special URL conforming to RFC-2397 (https://www.rfc-editor.org/rfc/rfc2397).
-	// double check with model implementations for detailed instructions on how to use this.
+	// URL is primarily used for HTTP or HTTPS access links.
+	// For data that would otherwise use RFC-2397 (https://www.rfc-editor.org/rfc/rfc2397) data URLs,
+	// it is recommended to use MIMEType and Base64Data fields instead for better compatibility and separation of concerns.
 	URL *string `json:"url,omitempty"`
 
 	// Base64Data represents the binary data in Base64 encoded string format.
